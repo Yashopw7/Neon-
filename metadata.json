@@ -1,0 +1,8 @@
+{
+  "name": "PropNexa",
+  "description": "Multi-tenant real estate SaaS platform enabling agents and agencies to showcase every property with one powerful link and direct WhatsApp inquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

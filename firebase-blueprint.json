@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private real estate agent or admin account record with subscription limits and account status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "agencyName": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "licenseNumber": { "type": "string", "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["agent", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "subscriptionPlan": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "propertyLimit": { "type": "integer" },
+        "activePropertyCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "whatsappNumber",
+        "agencyName",
+        "city",
+        "bio",
+        "licenseNumber",
+        "photoURL",
+        "role",
+        "status",
+        "subscriptionPlan",
+        "propertyLimit",
+        "activePropertyCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicAgent": {
+      "title": "PublicAgent",
+      "description": "Publicly readable contact card for an agent shown on their published property pages.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "agencyName": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "licenseNumber": { "type": "string", "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "agencyName",
+        "city",
+        "phone",
+        "whatsappNumber",
+        "bio",
+        "licenseNumber",
+        "photoURL",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate listing owned by a single agent, indexed by collision-resistant URL slug.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "category": {
+          "type": "string",
+          "enum": ["Apartment", "Villa", "Independent House", "Plot", "Commercial Office", "Retail Shop", "Penthouse", "Studio"]
+        },
+        "listingType": { "type": "string", "enum": ["sale", "rent"] },
+        "price": { "type": "number" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "bedrooms": { "type": "integer" },
+        "bathrooms": { "type": "integer" },
+        "balcony": { "type": "integer" },
+        "carpetArea": { "type": "number" },
+        "builtUpArea": { "type": "number" },
+        "furnishing": { "type": "string", "enum": ["Unfurnished", "Semi-Furnished", "Fully Furnished"] },
+        "floor": { "type": "integer" },
+        "totalFloors": { "type": "integer" },
+        "parking": { "type": "string", "maxLength": 60 },
+        "amenities": { "type": "array" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "sold", "rented"] },
+        "publishStatus": { "type": "string", "enum": ["published", "draft", "removed"] },
+        "images": { "type": "array" },
+        "coverImageUrl": { "type": "string", "maxLength": 1000 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "youtubeUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "ownerId",
+        "title",
+        "description",
+        "category",
+        "listingType",
+        "price",
+        "city",
+        "locality",
+        "address",
+        "bedrooms",
+        "bathrooms",
+        "balcony",
+        "carpetArea",
+        "builtUpArea",
+        "furnishing",
+        "floor",
+        "totalFloors",
+        "parking",
+        "amenities",
+        "availabilityStatus",
+        "publishStatus",
+        "images",
+        "coverImageUrl",
+        "videoUrl",
+        "youtubeUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Buyer or tenant inquiry submitted from a public property page.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertySlug": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "agentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "channel": { "type": "string", "enum": ["form", "whatsapp"] },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "propertyId",
+        "propertySlug",
+        "propertyTitle",
+        "agentId",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "message",
+        "channel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PropertyView": {
+      "title": "PropertyView",
+      "description": "Recorded public visit to a published property page.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "viewerSessionId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "agentId", "viewerSessionId", "createdAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Agent subscription plan upgrade request or active allocation managed without simulated payments.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "agentEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "currentPlan": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "requestedPlan": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "monthlyPriceInr": { "type": "integer" },
+        "propertyLimit": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_payment", "active", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["not_configured", "manual_approved"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "agentName",
+        "agentEmail",
+        "currentPlan",
+        "requestedPlan",
+        "monthlyPriceInr",
+        "propertyLimit",
+        "status",
+        "paymentStatus",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubscriptionPlanConfig": {
+      "title": "SubscriptionPlanConfig",
+      "description": "Admin-configurable subscription plan definitions for Starter, Professional, and Business tiers.",
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "monthlyPriceInr": { "type": "integer" },
+        "propertyLimit": { "type": "integer" },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "features": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planId", "name", "monthlyPriceInr", "propertyLimit", "tagline", "features", "active", "updatedAt"]
+    },
+    "PropertyReport": {
+      "title": "PropertyReport",
+      "description": "Report filed against a public property listing for administrative moderation.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertySlug": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "agentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "reporterEmail": { "type": "string", "maxLength": 160 },
+        "reason": {
+          "type": "string",
+          "enum": ["fake_listing", "inappropriate_content", "wrong_price", "duplicate", "spam", "other"]
+        },
+        "details": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "propertyId",
+        "propertySlug",
+        "propertyTitle",
+        "agentId",
+        "reporterName",
+        "reporterEmail",
+        "reason",
+        "details",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted server-managed administrator authorization record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private agent and admin account profiles isolated to owner or admin."
+    },
+    "/publicAgents/{agentId}": {
+      "schema": { "$ref": "#/entities/PublicAgent" },
+      "description": "Public contact card for active agents displayed on public property pages."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Property listings keyed by collision-resistant URL slug."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer inquiries submitted on published property pages."
+    },
+    "/propertyViews/{viewId}": {
+      "schema": { "$ref": "#/entities/PropertyView" },
+      "description": "Immutable view logs for published property pages."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Agent subscription plan upgrade requests and status records."
+    },
+    "/subscriptionPlans/{planId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlanConfig" },
+      "description": "Platform subscription tier configurations manageable by admins."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PropertyReport" },
+      "description": "Moderation reports submitted against public property listings."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin authorization records."
+    }
+  }
+}

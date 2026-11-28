@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedOwner(agentId) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == agentId;
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Property listing photography (publicly viewable for published links, strictly owner-writable)
+    match /properties/{agentId}/{propertyId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedOwner(agentId) && isValidImageUpload();
+      allow delete: if isVerifiedOwner(agentId);
+    }
+
+    // Agent profile avatar photos
+    match /avatars/{agentId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedOwner(agentId) && isValidImageUpload();
+      allow delete: if isVerifiedOwner(agentId);
+    }
+  }
+}
